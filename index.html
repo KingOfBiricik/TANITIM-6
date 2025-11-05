@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DenizArkadaşım - Denizciler İçin Yapay Zeka Asistanı</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0066cc 0%, #003d7a 100%);
+            color: white;
+            padding: 120px 20px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M0,20 Q300,60 600,20 T1200,20 L1200,120 L0,120 Z" fill="rgba(255,255,255,0.05)"/></svg>') repeat-x bottom;
+            background-size: 1200px 120px;
+            opacity: 0.3;
+            animation: wave 15s linear infinite;
+        }
+
+        @keyframes wave {
+            0% { background-position-x: 0; }
+            100% { background-position-x: 1200px; }
+        }
+
+        .hero h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.4em;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            position: relative;
+            z-index: 1;
+            opacity: 0.95;
+        }
+
+        .hero .cta-button {
+            display: inline-block;
+            background: white;
+            color: #0066cc;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-top: 20px;
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .hero .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .section {
+            padding: 80px 20px;
+        }
+
+        .section h2 {
+            font-size: 2.5em;
+            text-align: center;
+            margin-bottom: 50px;
+            color: #0066cc;
+        }
+
+        .problem-section {
+            background: linear-gradient(to bottom, #f8f9fa, #e9ecef);
+        }
+
+        .problem-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .stat-number {
+            font-size: 3em;
+            color: #0066cc;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+            border-color: #0066cc;
+        }
+
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            color: #0066cc;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .positions-section {
+            background: linear-gradient(135deg, #0066cc 0%, #003d7a 100%);
+            color: white;
+        }
+
+        .positions-section h2 {
+            color: white;
+        }
+
+        .positions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .position-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .position-card:hover {
+            background: rgba(255,255,255,0.15);
+            transform: scale(1.05);
+        }
+
+        .position-card h3 {
+            font-size: 1.4em;
+            margin-bottom: 15px;
+        }
+
+        .position-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .position-card li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .position-card li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+
+        .how-it-works {
+            background: white;
+        }
+
+        .steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 250px;
+            max-width: 300px;
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #0066cc, #003d7a);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            font-weight: bold;
+            margin: 0 auto 20px;
+            box-shadow: 0 4px 10px rgba(0,102,204,0.3);
+        }
+
+        .step h3 {
+            color: #0066cc;
+            margin-bottom: 15px;
+        }
+
+        .benefits-section {
+            background: linear-gradient(to bottom, #f8f9fa, #ffffff);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .benefit-item {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            border-left: 4px solid #0066cc;
+        }
+
+        .benefit-item h3 {
+            color: #0066cc;
+            margin-bottom: 10px;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #003d7a 0%, #0066cc 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .cta-section h2 {
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .cta-section p {
+            font-size: 1.3em;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .cta-form input {
+            flex: 1;
+            min-width: 250px;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1em;
+        }
+
+        .cta-form button {
+            padding: 15px 40px;
+            background: white;
+            color: #0066cc;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cta-form button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5em;
+            }
+
+            .hero p {
+                font-size: 1.2em;
+            }
+
+            .section h2 {
+                font-size: 2em;
+            }
+
+            .steps {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>🌊 DenizArkadaşım</h1>
+        <p>Denizde Asla Yalnız Değilsiniz</p>
+        <p>Denizciler için özel geliştirilmiş yapay zeka destekli akıllı asistan. Görev yönetiminden ruh sağlığına, gemide her an yanınızda.</p>
+        <a href="#waitlist" class="cta-button">Erken Erişim İçin Kayıt Ol</a>
+    </div>
+
+    <div class="section problem-section">
+        <div class="container">
+            <h2>Denizcilerin Karşılaştığı Zorluklar</h2>
+            <p style="text-align: center; font-size: 1.2em; margin-bottom: 40px;">Aylarca süren deniz yolculuklarında denizciler ciddi psikolojik ve operasyonel zorluklarla karşı karşıya kalıyor.</p>
+            
+            <div class="problem-stats">
+                <div class="stat-card">
+                    <span class="stat-number">6-12</span>
+                    <strong>Ay</strong>
+                    <p>Ailelerinden uzakta geçirilen süre</p>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">%26</span>
+                    <strong>Depresyon</strong>
+                    <p>Denizcilerde görülen depresyon oranı</p>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">24/7</span>
+                    <strong>Hazır</strong>
+                    <p>Sürekli görev sorumluluğu</p>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">%45</span>
+                    <strong>İzolasyon</strong>
+                    <p>Yalnızlık ve izolasyon hisseden denizciler</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="container">
+            <h2>DenizArkadaşım Çözümü</h2>
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>Kişisel AI Asistan</h3>
+                    <p>Pozisyonunuza özel, 7/24 yanınızda olan yapay zeka destekli kişisel asistanınız. Görevlerinizi takip eder, hatırlatmalar yapar.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📋</div>
+                    <h3>Akıllı Görev Yönetimi</h3>
+                    <p>Vardiya programları, bakım kontrolleri, raporlama işlemleriniz için otomatik görev listeleri ve önceliklendirme.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>Empati Odaklı Sohbet</h3>
+                    <p>Yalnızlık hissettiğinizde sizi dinleyen, anlayan ve destekleyen bir arkadaş. Türkçe doğal dil işleme ile samimi konuşmalar.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Günlük Değerlendirmeler</h3>
+                    <p>Her gün sonunda ruh halinizi, iş yükünüzü ve başarılarınızı değerlendiren kişiselleştirilmiş analizler.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Pozisyon Spesifik</h3>
+                    <p>Kaptan, 2. Kaptan, Makinist, Elektrikçi... Her pozisyon için özel optimize edilmiş özellikler ve görevler.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌐</div>
+                    <h3>Çevrimdışı Çalışma</h3>
+                    <p>İnternet bağlantısı olmadan da kullanabileceğiniz, senkronizasyon özelliği ile tam fonksiyonel çalışma.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section positions-section">
+        <div class="container">
+            <h2>Her Pozisyon İçin Özel Çözümler</h2>
+            <div class="positions-grid">
+                <div class="position-card">
+                    <h3>⚓ Kaptan</h3>
+                    <ul>
+                        <li>Sefer planlama asistanı</li>
+                        <li>Mürettebat yönetimi önerileri</li>
+                        <li>Hava durumu ve rota uyarıları</li>
+                        <li>Karar destek sistemi</li>
+                        <li>Düzenleyici uyumluluk takibi</li>
+                    </ul>
+                </div>
+                <div class="position-card">
+                    <h3>🧭 2. Kaptan</h3>
+                    <ul>
+                        <li>Vardiya organizasyonu</li>
+                        <li>Güvenlik prosedürleri takibi</li>
+                        <li>Eğitim ve tatbikat planlaması</li>
+                        <li>İletişim yönetimi</li>
+                        <li>Dokümantasyon desteği</li>
+                    </ul>
+                </div>
+                <div class="position-card">
+                    <h3>⚙️ Baş Makinist</h3>
+                    <ul>
+                        <li>Motor performans takibi</li>
+                        <li>Bakım çizelgesi yönetimi</li>
+                        <li>Yakıt optimizasyonu</li>
+                        <li>Yedek parça envanteri</li>
+                        <li>Sorun giderme asistanı</li>
+                    </ul>
+                </div>
+                <div class="position-card">
+                    <h3>🔧 Makinist</h3>
+                    <ul>
+                        <li>Günlük kontrol listeleri</li>
+                        <li>Arıza kayıt sistemi</li>
+                        <li>Bakım prosedürleri rehberi</li>
+                        <li>Güvenlik uyarıları</li>
+                        <li>Teknik dokümantasyon erişimi</li>
+                    </ul>
+                </div>
+                <div class="position-card">
+                    <h3>⚡ Elektrikçi</h3>
+                    <ul>
+                        <li>Elektrik sistemleri izleme</li>
+                        <li>Acil durum prosedürleri</li>
+                        <li>Kablo ve bağlantı şemaları</li>
+                        <li>Test ve ölçüm kayıtları</li>
+                        <li>Yedekleme sistemleri kontrolü</li>
+                    </ul>
+                </div>
+                <div class="position-card">
+                    <h3>👨‍🍳 Tayfa/Personel</h3>
+                    <ul>
+                        <li>Günlük görev listeleri</li>
+                        <li>Eğitim materyalleri</li>
+                        <li>Sağlık ve fitness takibi</li>
+                        <li>Sosyal aktivite önerileri</li>
+                        <li>Kariyer gelişim rehberi</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section how-it-works">
+        <div class="container">
+            <h2>Nasıl Çalışır?</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Kayıt Olun</h3>
+                    <p>Pozisyonunuzu ve gemi tipinizi seçerek hızlıca kaydolun. Profiliniz otomatik olarak özelleştirilir.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>AI Asistanınızla Tanışın</h3>
+                    <p>Yapay zeka asistanınız sizinle tanışır, tercihlerinizi öğrenir ve iş akışınıza uyum sağlar.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Günlük Kullanım</h3>
+                    <p>Görevlerinizi yönetin, sohbet edin, ruh halinizi kaydedin. Asistanınız sürekli öğrenir ve gelişir.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Analiz ve Gelişim</h3>
+                    <p>Haftalık ve aylık raporlarla ilerlemenizi takip edin, öneriler alın ve daha verimli çalışın.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section benefits-section">
+        <div class="container">
+            <h2>Faydalar</h2>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <h3>🧠 Ruh Sağlığı Desteği</h3>
+                    <p>Yalnızlık ve stresle başa çıkmak için empati odaklı yapay zeka desteği.</p>
+                </div>
+                <div class="benefit-item">
+                    <h3>⚡ Verimlilik Artışı</h3>
+                    <p>Görevleri otomatik organize ederek zaman kaybını minimuma indirin.</p>
+                </div>
+                <div class="benefit-item">
+                    <h3>🛡️ Hata Azaltma</h3>
+                    <p>Akıllı hatırlatmalar ve kontrol listeleri ile operasyonel hataları azaltın.</p>
+                </div>
+                <div class="benefit-item">
+                    <h3>📱 Kolay Kullanım</h3>
+                    <p>Sezgisel arayüz ve sesli komut desteği ile her yaştan kullanıcı için uygundur.</p>
+                </div>
+                <div class="benefit-item">
+                    <h3>🔒 Gizlilik Öncelikli</h3>
+                    <p>Verileriniz tamamen şifrelenmiş ve gizlidir. Hiçbir bilginiz paylaşılmaz.</p>
+                </div>
+                <div class="benefit-item">
+                    <h3>🌍 Türkçe Destek</h3>
+                    <p>Ana dilinizde tam destek. Türk denizciler için özel optimize edilmiştir.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="cta-section" id="waitlist">
+        <div class="container">
+            <h2>Erken Erişim İçin Kayıt Olun</h2>
+            <p>DenizArkadaşım henüz geliştirme aşamasında. Erken erişim listesine katılın, ilk kullanan denizciler arasında yer alın ve özel indirimlerden yararlanın!</p>
+            <form class="cta-form" onsubmit="return handleSubmit(event)">
+                <input type="email" placeholder="E-posta adresiniz" required>
+                <button type="submit">Kayıt Ol</button>
+            </form>
+            <p style="margin-top: 30px; font-size: 0.9em; opacity: 0.8;">
+                Beta sürümü 2025 yılı içinde çıkacak. Kayıt olan ilk 500 kullanıcıya %50 indirim!
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 DenizArkadaşım. Tüm hakları saklıdır.</p>
+            <p style="margin-top: 10px; opacity: 0.7;">Denizciler için, denizcilerle birlikte geliştiriliyor.</p>
+        </div>
+    </footer>
+
+    <script>
+        function handleSubmit(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('input').value;
+            alert('Teşekkürler! ' + email + ' adresi erken erişim listesine eklendi. Yakında sizinle iletişime geçeceğiz!');
+            event.target.reset();
+            return false;
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
